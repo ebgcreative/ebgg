@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop — EBG Creative</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#1a1f3a;--navy-mid:#232847;--periwinkle:#6b7fd7;--periwinkle-light:#9aaae8;
+  --periwinkle-pale:#e8ecf8;--green-light:#52b788;--cream:#faf8f4;--warm-white:#f5f2ec;
+  --text-dark:#1a1f3a;--text-mid:#4a4e6b;
+}
+html{scroll-behavior:smooth;}
+body{font-family:"DM Sans",sans-serif;background:var(--cream);color:var(--text-dark);overflow-x:hidden;cursor:none;}
+.cursor{width:10px;height:10px;background:var(--periwinkle);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
+.cursor-ring{width:36px;height:36px;border:1.5px solid var(--periwinkle);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:0.5;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 60px;display:flex;align-items:center;justify-content:space-between;background:rgba(26,31,58,0.93);backdrop-filter:blur(14px);}
+.nav-logo{font-family:"Playfair Display",serif;font-size:22px;font-weight:700;color:var(--cream);letter-spacing:0.02em;}
+.nav-logo span{color:var(--periwinkle-light);}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{color:rgba(250,248,244,0.72);text-decoration:none;font-size:14px;font-weight:400;letter-spacing:0.04em;transition:color 0.2s;}
+.nav-links a:hover{color:var(--cream);}
+.nav-cta{background:var(--periwinkle) !important;color:var(--cream) !important;padding:10px 24px;border-radius:100px;font-weight:500 !important;}
+.nav-cta:hover{background:var(--periwinkle-light) !important;}
+
+.page-hero{background:var(--navy);padding:160px 60px 100px;position:relative;overflow:hidden;}
+.hero-orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(80px);opacity:0.08;}
+.orb1{width:400px;height:400px;background:var(--periwinkle);top:-100px;right:0;}
+.orb2{width:250px;height:250px;background:var(--green-light);bottom:-50px;left:100px;}
+.page-eyebrow{font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--periwinkle-light);margin-bottom:20px;display:flex;align-items:center;gap:10px;opacity:0;animation:fadeUp 0.7s 0.1s forwards;}
+.page-eyebrow::before{content:"";display:block;width:24px;height:1.5px;background:var(--periwinkle-light);}
+.page-title{font-family:"Playfair Display",serif;font-size:clamp(40px,5vw,72px);font-weight:900;line-height:1.1;color:var(--cream);margin-bottom:24px;opacity:0;animation:fadeUp 0.8s 0.25s forwards;}
+.page-title em{font-style:italic;color:var(--periwinkle-light);}
+.page-sub{font-size:18px;line-height:1.75;color:rgba(250,248,244,0.6);max-width:560px;font-weight:300;opacity:0;animation:fadeUp 0.8s 0.4s forwards;}
+
+.shop-section{padding:100px 60px;background:var(--warm-white);}
+.section-eyebrow{font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--periwinkle);margin-bottom:40px;display:flex;align-items:center;gap:10px;}
+.section-eyebrow::before{content:"";display:block;width:24px;height:1.5px;background:var(--periwinkle);}
+
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+
+.product-card{background:white;border-radius:20px;padding:36px 32px;border:1px solid rgba(26,31,58,0.07);transition:transform 0.3s,box-shadow 0.3s;position:relative;display:flex;flex-direction:column;}
+.product-card::after{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--periwinkle),var(--green-light));transform:scaleX(0);transform-origin:left;transition:transform 0.35s;}
+.product-card:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(26,31,58,0.08);}
+.product-card:hover::after{transform:scaleX(1);}
+.product-card.featured{border:1.5px solid var(--periwinkle);background:var(--periwinkle-pale);}
+.product-card.featured::after{transform:scaleX(1);}
+
+.product-badge{display:inline-block;font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:5px 12px;border-radius:100px;margin-bottom:18px;width:fit-content;}
+.badge-free{background:rgba(82,183,136,0.15);color:var(--green-light);}
+.badge-popular{background:var(--periwinkle);color:white;}
+.badge-call{background:rgba(26,31,58,0.08);color:var(--navy);}
+
+.product-price{font-family:"Playfair Display",serif;font-size:28px;font-weight:700;color:var(--navy);margin-bottom:6px;}
+.product-price.free{color:var(--green-light);}
+.product-name{font-family:"Playfair Display",serif;font-size:20px;font-weight:700;color:var(--navy);margin-bottom:12px;line-height:1.3;}
+.product-desc{font-size:14px;line-height:1.75;color:var(--text-mid);font-weight:300;flex:1;margin-bottom:24px;}
+
+.btn-buy{display:inline-block;background:var(--periwinkle);color:white;padding:12px 24px;border-radius:100px;font-size:13px;font-weight:500;text-decoration:none;text-align:center;transition:background 0.2s,transform 0.2s;width:100%;}
+.btn-buy:hover{background:var(--periwinkle-light);transform:translateY(-1px);}
+.btn-free{display:inline-block;background:var(--green-light);color:white;padding:12px 24px;border-radius:100px;font-size:13px;font-weight:500;text-decoration:none;text-align:center;transition:background 0.2s,transform 0.2s;width:100%;}
+.btn-free:hover{opacity:0.9;transform:translateY(-1px);}
+.btn-call{display:inline-block;background:var(--navy);color:white;padding:12px 24px;border-radius:100px;font-size:13px;font-weight:500;text-decoration:none;text-align:center;transition:background 0.2s,transform 0.2s;width:100%;}
+.btn-call:hover{background:#2e3560;transform:translateY(-1px);}
+
+.discovery-section{background:var(--navy);padding:80px 60px;}
+.discovery-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.discovery-eyebrow{font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--periwinkle-light);display:flex;align-items:center;gap:10px;margin-bottom:20px;}
+.discovery-eyebrow::before{content:"";display:block;width:24px;height:1.5px;background:var(--periwinkle-light);}
+.discovery-title{font-family:"Playfair Display",serif;font-size:clamp(26px,2.8vw,40px);font-weight:700;color:var(--cream);line-height:1.2;margin-bottom:16px;}
+.discovery-title em{font-style:italic;color:var(--periwinkle-light);}
+.discovery-sub{font-size:15px;line-height:1.8;color:rgba(250,248,244,0.6);font-weight:300;margin-bottom:28px;}
+.discovery-price{font-size:13px;font-weight:500;color:var(--green-light);margin-bottom:24px;letter-spacing:0.04em;}
+.btn-discovery{display:inline-block;background:var(--periwinkle);color:white;padding:14px 32px;border-radius:100px;font-size:14px;font-weight:500;text-decoration:none;transition:background 0.2s,transform 0.2s,box-shadow 0.2s;}
+.btn-discovery:hover{background:var(--periwinkle-light);transform:translateY(-2px);box-shadow:0 10px 28px rgba(107,127,215,0.3);}
+.discovery-visual{background:rgba(107,127,215,0.1);border:1px solid rgba(107,127,215,0.2);border-radius:20px;padding:40px;display:flex;flex-direction:column;gap:16px;}
+.discovery-feature{display:flex;align-items:flex-start;gap:12px;}
+.discovery-dot{width:7px;height:7px;border-radius:50%;background:var(--periwinkle-light);flex-shrink:0;margin-top:6px;}
+.discovery-feature-text{font-size:14px;color:rgba(250,248,244,0.7);line-height:1.6;}
+
+.cta-strip{background:var(--periwinkle);padding:80px 60px;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap;}
+.cta-strip-text{font-family:"Playfair Display",serif;font-size:clamp(22px,2.5vw,34px);font-weight:700;color:white;line-height:1.3;}
+.cta-strip-text em{font-style:italic;}
+.cta-strip-sub{font-size:15px;color:rgba(255,255,255,0.72);font-weight:300;margin-top:8px;}
+.btn-cta-white{background:white;color:var(--periwinkle);padding:14px 32px;border-radius:100px;font-size:14px;font-weight:600;text-decoration:none;display:inline-block;transition:transform 0.2s,box-shadow 0.2s;white-space:nowrap;}
+.btn-cta-white:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,0.15);}
+
+footer{background:#111526;padding:44px 60px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;}
+.footer-logo{font-family:"Playfair Display",serif;font-size:20px;font-weight:700;color:var(--cream);}
+.footer-logo span{color:var(--periwinkle-light);}
+.footer-links{display:flex;gap:28px;}
+.footer-links a{font-size:13px;color:rgba(250,248,244,0.4);text-decoration:none;transition:color 0.2s;}
+.footer-links a:hover{color:var(--periwinkle-light);}
+.footer-copy{font-size:13px;color:rgba(250,248,244,0.28);}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.d1{transition-delay:0.1s;}.d2{transition-delay:0.2s;}.d3{transition-delay:0.3s;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<nav id="nav">
+  <a href="index.html" style="text-decoration:none;"><div class="nav-logo">EBG<span>.</span>Creative</div></a>
+  <ul class="nav-links">
+    <li><a href="ebg-services.html">Services</a></li>
+    <li><a href="ebg-about.html">About</a></li>
+    <li><a href="ebg-shop.html" style="color:var(--cream);font-weight:500;">Shop</a></li>
+    <li><a href="ebg-contact.html" class="nav-cta">Let's Work Together</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="page-eyebrow">The Shop</div>
+  <h1 class="page-title">DIY tools that<br>actually <em>work.</em></h1>
+  <p class="page-sub">Professional tools for founders who are ready to show up online. Buy once, use forever. No fluff, no filler, just the good stuff.</p>
+</div>
+
+<section class="shop-section">
+  <div class="section-eyebrow reveal">Browse the shop</div>
+  <div class="products-grid">
+
+    <div class="product-card reveal">
+      <span class="product-badge badge-free">Free</span>
+      <div class="product-price free">Free</div>
+      <div class="product-name">Brand Essentials Checklist</div>
+      <p class="product-desc">Not sure where to start with your brand? This 26-item checklist walks you through everything you need to build your brand from the ground up. Download it free and keep it forever.</p>
+      <a href="#" class="btn-free">Get it free</a>
+    </div>
+
+    <div class="product-card reveal d1">
+      <div class="product-price">$9 CAD</div>
+      <div class="product-name">Website Launch Checklist</div>
+      <p class="product-desc">Not sure if your website is actually ready to go live? This checklist walks you through everything, design, copy, SEO, mobile, and more, so nothing gets missed before you hit publish. PDF and editable doc included.</p>
+      <a href="#" class="btn-buy">Get it now</a>
+    </div>
+
+    <div class="product-card reveal d2">
+      <div class="product-price">$17 CAD</div>
+      <div class="product-name">Startup Brand Starter Kit</div>
+      <p class="product-desc">Everything you need to build a brand that looks intentional from day one. Includes a brand board, colour guide, font pairings, and 5 social media templates ready to customize.</p>
+      <a href="#" class="btn-buy">Get it now</a>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-price">$17 CAD</div>
+      <div class="product-name">Content Calendar Template</div>
+      <p class="product-desc">Stop guessing what to post. This planner gives you 90 days of post ideas and caption prompts so you always know what's going up next.</p>
+      <a href="#" class="btn-buy">Get it now</a>
+    </div>
+
+    <div class="product-card featured reveal d1">
+      <span class="product-badge badge-popular">Most popular</span>
+      <div class="product-price">$27 CAD</div>
+      <div class="product-name">Social Media Post Pack</div>
+      <p class="product-desc">30 done-for-you post templates covering reel covers, carousels, and quote graphics. Designed to look polished and on-brand right out of the box.</p>
+      <a href="#" class="btn-buy">Get it now</a>
+    </div>
+
+    <div class="product-card reveal d2">
+      <div class="product-price">$37 CAD</div>
+      <div class="product-name">Startup Social Media Playbook</div>
+      <p class="product-desc">A full strategy guide for founders building their social presence from scratch. Covers niche, content pillars, posting schedule, and hashtags across 20 pages. The kind of thing agencies charge hundreds for.</p>
+      <a href="#" class="btn-buy">Get it now</a>
+    </div>
+
+  </div>
+</section>
+
+<section class="discovery-section">
+  <div class="discovery-inner">
+    <div class="reveal">
+      <div class="discovery-eyebrow">Free session</div>
+      <h2 class="discovery-title">Not sure where<br>to <em>start?</em></h2>
+      <p class="discovery-price">Free, 15 minutes</p>
+      <p class="discovery-sub">Sometimes you just need to talk it through. Book a free discovery call and we'll figure out exactly what you need together.</p>
+      <a href="https://calendly.com/hello-ebgcreative/30min" target="_blank" class="btn-discovery">Book a discovery call</a>
+    </div>
+    <div class="discovery-visual reveal d1">
+      <div class="discovery-feature"><div class="discovery-dot"></div><div class="discovery-feature-text">We'll look at where you are right now and what's actually holding you back</div></div>
+      <div class="discovery-feature"><div class="discovery-dot"></div><div class="discovery-feature-text">You'll leave with clarity on which service or product makes the most sense for you</div></div>
+      <div class="discovery-feature"><div class="discovery-dot"></div><div class="discovery-feature-text">No pressure, no pitch — just an honest conversation about your brand</div></div>
+      <div class="discovery-feature"><div class="discovery-dot"></div><div class="discovery-feature-text">15 minutes, completely free, book directly in our calendar</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-strip">
+  <div>
+    <div class="cta-strip-text">Need something more <em>hands on?</em></div>
+    <div class="cta-strip-sub">The shop is great for founders who love a good DIY. But if you want someone to handle it for you, that's what we're here for too.</div>
+  </div>
+  <a href="ebg-services.html" class="btn-cta-white">See our services</a>
+</div>
+
+<footer>
+  <div class="footer-logo">EBG<span>.</span>Creative</div>
+  <div class="footer-links">
+    <a href="ebg-services.html">Services</a>
+    <a href="ebg-about.html">About</a>
+    <a href="ebg-shop.html">Shop</a>
+    <a href="ebg-contact.html">Contact</a>
+  </div>
+  <div class="footer-copy">&copy; 2026 EBG Creative. All rights reserved.</div>
+</footer>
+
+<script>
+const cursor=document.getElementById("cursor"),ring=document.getElementById("ring");
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+"px";cursor.style.top=my+"px";});
+(function animRing(){rx+=(mx-rx)*0.1;ry+=(my-ry)*0.1;ring.style.left=rx+"px";ring.style.top=ry+"px";requestAnimationFrame(animRing);})();
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("visible");});},{threshold:0.12});
+document.querySelectorAll(".reveal").forEach(r=>obs.observe(r));
+</script>
+</body>
+</html>
